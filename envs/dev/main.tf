@@ -1,9 +1,11 @@
-# ZenPharma Dev Environment — managed via GitHub Actions for CICD
+# ZenPharma Dev Environment — managed via GitHub Actions for CICD for pipelines
 locals {
   project = "pharma"
   env     = "dev"
   region  = "us-east-1"
 }
+
+# Initial dev environment setup
 
 data "aws_caller_identity" "current" {}
 
