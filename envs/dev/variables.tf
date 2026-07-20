@@ -11,7 +11,7 @@ variable "jwt_secret" {
 }
 
 variable "github_org" {
-  description = "GitHub username or organization that owns frontend and backend"
+  description = "GitHub username added or organization that owns frontend and backend"
   type        = string
-  default     = "DPP-2026"
+  default     = "radhakrishnan-kc"
 }
