@@ -1,6 +1,6 @@
 name: Terraform Infrastructure
 
-#created a qa environment
+#created a qa environment added another comment
 
 # PR to main        → plan only
 # Push/merge to main → plan (auto) → approval gate → apply
