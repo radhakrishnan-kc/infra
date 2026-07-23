@@ -5,6 +5,7 @@ module "vpc" {
 
     project = "ZenPharma"
     env = "qa"
+    region = "us-east-1"
     vpc_cidr = "10.0.0.0/16"
     public_subnet_cidrs = ["10.0.1.0/24" , "10.0.2.0/24"]
     private_subnet_cidrs = ["10.0.3.0/24" , "10.0.4.0/24"]
@@ -15,12 +16,12 @@ module "vpc" {
 module "eks" {
     source = "../../modules/eks"
 
-    project = "ZenPharma"
-    env = "qa"
-    vpc_id = module.vpc.vpc_id
-    subnet_ids = module.vpc.private_subnets
+    project      = "ZenPharma"
+    env          = "qa"
+    vpc_id       = module.vpc.vpc_id
+    subnet_ids   = module.vpc.private_subnets
     kubernetes_version = "1.35"
-    instance_types = [t3.micro"]
+    instance_types = "t3.small"
     desired_size = 2
     min_size = 1
     max_size = 3
@@ -52,7 +53,7 @@ module "ecr"{
     "notification-service",
     "pharma-ui",
     "supplier-service",
-    "qc-service"
+    "qc-service",
     ]
 }
 
@@ -62,7 +63,7 @@ module "iam" {
     project = "ZenPharma"
     env = "qa"
     oidc_provider_arn = module.eks.oidc_provider_arn
-    oidc_provider_url = module.eks.oidc_provider_url
+    oidc_provider_url = module.eks.cluster_oidc_issuer_url
     aws_account_id = data.aws_caller_identity.current.account_id
     github_org = var.github_org
 }
