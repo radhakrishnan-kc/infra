@@ -7,13 +7,13 @@ module "vpc" {
     env = "qa"
     vpc_cidr = "10.0.0.0/16"
     public_subnet_cidrs = ["10.0.1.0/24" , "10.0.2.0/24"]
-    private_eks_subnet_cidrs = ["10.0.3.0/24" , "10.0.4.0/24"]
-    private_rds_subnets_cidrs = ["10.0.5.0/24" , "10.0.6.0/24"]
+    private_subnet_cidrs = ["10.0.3.0/24" , "10.0.4.0/24"]
+    database_subnet_cidrs = ["10.0.5.0/24" , "10.0.6.0/24"]
 
 }
 
 module "eks" {
-    source "../../modules/eks"
+    source = "../../modules/eks"
 
     project = "ZenPharma"
     env = "qa"
@@ -31,6 +31,8 @@ module "rds" {
 
     project = "ZenPharma"
     env = "qa"
+    username                   = "pharmaadmin"
+    password                   = var.db_password
     vpc_id = module.vpc.vpc_id
     db_subnet_group_name = module.vpc.database_subnet_group_name
     node_security_group_id = module.eks.eks_node_security_group_id
@@ -42,7 +44,7 @@ module "ecr"{
     project = "ZenPharma"
     env = "qa"
     repositories = [
-        "api-gateway",
+    "api-gateway",
     "auth-service",
     "drug-catalog-service",
     "inventory-service",
@@ -55,7 +57,7 @@ module "ecr"{
 }
 
 module "iam" {
-    source "../../module/iam"
+    source=  "../../modules/iam"
 
     project = "ZenPharma"
     env = "qa"
@@ -66,7 +68,7 @@ module "iam" {
 }
 
 module "secrets_manager" {
-    source "../../modules/secrets_manager"
+    source = "../../modules/secrets_manager"
 
     project = "ZenPharma"
     env = "qa"
