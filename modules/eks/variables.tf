@@ -26,8 +26,8 @@ variable "kubernetes_version" {
 
 variable "instance_types" {
   description = "EC2 instance types for the node group"
-  type        = string
-  default     = "t3.micro"
+  type        = list(string)
+  default     = ["t3.medium"]
 }
 
 variable "desired_size" {
