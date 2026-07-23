@@ -19,7 +19,7 @@ module "eks" {
     env = "qa"
     vpc_id = module.vpc.vpc_id
     subnet_ids = module.vpc.private_eks_subnet_cidrs
-    kubernetes_version "1.35"
+    kubernetes_version = "1.35"
     instance_types = "t3.micro"
     desired_size = 2
     min_size = 1
@@ -35,7 +35,7 @@ module "rds" {
     password                   = var.db_password
     vpc_id = module.vpc.vpc_id
     db_subnet_group_name = module.vpc.database_subnet_group_name
-    node_security_group_id = module.eks.eks_node_security_group_id
+    node_security_group_id = module.eks_node_security_group_id
 }
 
 module "ecr"{
@@ -67,8 +67,8 @@ module "iam" {
     github_org = var.github_org
 }
 
-module "secrets_manager" {
-    source = "../../modules/secrets_manager"
+module "secrets-manager" {
+    source = "../../modules/secrets-manager"
 
     project = "ZenPharma"
     env = "qa"
