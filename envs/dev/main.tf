@@ -45,7 +45,7 @@ module "rds" {
   password                   = var.db_password
   vpc_id                     = module.vpc.vpc_id
   db_subnet_group_name       = module.vpc.database_subnet_group_name
-  node_security_group_id     = module.eks.node_security_group_id
+  eks.node_security_group_id     = module.eks.node_security_group_id
 }
 
 module "ecr" {
